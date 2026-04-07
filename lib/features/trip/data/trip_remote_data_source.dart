@@ -64,6 +64,23 @@ class TripRemoteDataSource {
     );
   }
 
+  Future<void> updateActivity({
+    required String day,
+    required String event,
+    required Map<String, String> fields,
+  }) async {
+    final payloadFields = Map<String, String>.from(fields);
+    final nextEvent = payloadFields.remove('event') ?? event;
+    final payload = {
+      'action': 'updateActivity',
+      'day': day,
+      'event': event,
+      'newEvent': nextEvent,
+      ...payloadFields,
+    };
+    await _dio.post('', data: payload);
+  }
+
   List<dynamic> _extractDataList(dynamic body) {
     final map = Map<String, dynamic>.from(body as Map);
     if (map['success'] != true) {

@@ -27,4 +27,9 @@ class TripRepository {
     required String event,
     required String mission,
   }) => _remote.updateMission(day: day, event: event, mission: mission);
+  Future<void> updateActivity({
+    required String day,
+    required String event,
+    required Map<String, String> fields,
+  }) => _remote.updateActivity(day: day, event: event, fields: fields);
 }

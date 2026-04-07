@@ -73,4 +73,13 @@ class TripActions {
     await _repository.updateMission(day: day, event: event, mission: mission);
     _ref.invalidate(allPlansProvider);
   }
+
+  Future<void> updateActivity({
+    required String day,
+    required String event,
+    required Map<String, String> fields,
+  }) async {
+    await _repository.updateActivity(day: day, event: event, fields: fields);
+    _ref.invalidate(allPlansProvider);
+  }
 }
